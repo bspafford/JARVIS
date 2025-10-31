@@ -1,6 +1,8 @@
 #include "functions.h"
+#include "LLM.h"
 
 #include <chrono>
+
 
 functions::functions() {
 	registry = {
@@ -15,9 +17,9 @@ std::string functions::getTime() {
 	std::tm* local_time = std::localtime(&now_c);
 	std::string str(std::asctime(local_time));
 	if (!str.empty() && str.back() == '\n') str.pop_back();
-	return "It is currently " + str;
+	return LLM::generateResponse("get_time", str);
 }
 
 std::string functions::getWeather() {
-	return "the weather is...";
+	return LLM::generateResponse("get_weather", "72 deg, New york city, sunny");
 }

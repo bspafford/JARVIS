@@ -3,21 +3,13 @@
 #include "functions.h"
 #include "AudioRecorder.h"
 #include "TTS.h"
+#include "LLM.h"
 
 #include <iostream>
 
-std::string commandToFunction(std::string command) {
-	// simple method, change later to llm prediting closest
-	if (command.find("time") != std::string::npos)
-		return "get_time";
-	else if (command.find("weather") != std::string::npos)
-		return "get_weather";
-}
-
 int main() {
-	TTS::playAudioFile("C:\\CPPLibraries\\piper\\temp_out.wav");
-	return 0;
 	functions::functions(); // initialize registry map
+	LLM::init();
 
 	std::vector<float> audioData = AudioRecorder::start();
 
@@ -31,7 +23,7 @@ int main() {
 		return -1; // was no wake word
 
 	std::string output = "";
-	std::string funcName = commandToFunction(command);
+	std::string funcName = LLM::generateCommand(command);
 	if (functions::registry.count(funcName))
 		output = functions::registry[funcName]();
 	else {
