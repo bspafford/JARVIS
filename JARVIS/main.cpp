@@ -2,8 +2,9 @@
 #include "detectWakeWord.h"
 #include "functions.h"
 #include "AudioRecorder.h"
+#include "TTS.h"
 
-#include <string>
+#include <iostream>
 
 std::string commandToFunction(std::string command) {
 	// simple method, change later to llm prediting closest
@@ -14,6 +15,8 @@ std::string commandToFunction(std::string command) {
 }
 
 int main() {
+	TTS::playAudioFile("C:\\CPPLibraries\\piper\\temp_out.wav");
+	return 0;
 	functions::functions(); // initialize registry map
 
 	std::vector<float> audioData = AudioRecorder::start();
@@ -27,12 +30,16 @@ int main() {
 	if (command.empty())
 		return -1; // was no wake word
 
+	std::string output = "";
 	std::string funcName = commandToFunction(command);
 	if (functions::registry.count(funcName))
-		std::cout << functions::registry[funcName]() << "\n";
+		output = functions::registry[funcName]();
 	else {
-		std::cout << "Jarvis: I am unable to do that yet sir\n";
+		output = "I am unable to do that yet sir";
 	}
+
+	TTS::textToSpeech(output);
+	std::cout << "Jarvis: " << output << "\n";
 
 	return 0;
 }

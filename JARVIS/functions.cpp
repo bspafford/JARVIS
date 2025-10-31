@@ -14,7 +14,8 @@ std::string functions::getTime() {
 	std::time_t now_c = std::chrono::system_clock::to_time_t(now);
 	std::tm* local_time = std::localtime(&now_c);
 	std::string str(std::asctime(local_time));
-	return "Jarvis: It is currently " + str;
+	if (!str.empty() && str.back() == '\n') str.pop_back();
+	return "It is currently " + str;
 }
 
 std::string functions::getWeather() {

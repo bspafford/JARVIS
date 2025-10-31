@@ -74,18 +74,19 @@
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>_WINDOWS;NDEBUG;GGML_USE_CPU;GGML_USE_CUDA;GGML_SHARED;GGML_BACKEND_SHARED;CMAKE_INTDIR="Release"</PreprocessorDefinitions>
+      <PreprocessorDefinitions>_WINDOWS;NDEBUG;GGML_USE_CPU;GGML_USE_CUDA;GGML_SHARED;GGML_BACKEND_SHARED;CMAKE_INTDIR="Release";_CRT_SECURE_NO_WARNINGS</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <AdditionalIncludeDirectories>C:\CPPLibraries\whisper.cpp\examples;C:\CPPLibraries\whisper.cpp\src\.;C:\CPPLibraries\whisper.cpp\src\..\include;C:\CPPLibraries\whisper.cpp\ggml\src\..\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <Optimization>MaxSpeed</Optimization>
       <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>..\Release\common.lib;..\..\src\Release\whisper.lib;..\..\ggml\src\Release\ggml.lib;..\..\ggml\src\Release\ggml-cpu.lib;..\..\ggml\src\ggml-cuda\Release\ggml-cuda.lib;..\..\ggml\src\Release\ggml-base.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <AdditionalLibraryDirectories>C:\CPPLibraries\whisper.cpp\build\ggml\src\ggml-cuda\Release;C:\CPPLibraries\whisper.cpp\build\src\Release;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>common.lib;whisper.lib;ggml.lib;ggml-cpu.lib;ggml-cuda.lib;ggml-base.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>C:\CPPLibraries\whisper.cpp\build\ggml\src\ggml-cuda\Release;C:\CPPLibraries\whisper.cpp\build\src\Release;C:\CPPLibraries\whisper.cpp\build\examples\Release;C:\CPPLibraries\whisper.cpp\build\ggml\src\Release;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
@@ -111,18 +112,19 @@
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>_WINDOWS;NDEBUG;GGML_USE_CPU;GGML_USE_CUDA;GGML_SHARED;GGML_BACKEND_SHARED;CMAKE_INTDIR="Release"</PreprocessorDefinitions>
+      <PreprocessorDefinitions>_WINDOWS;NDEBUG;GGML_USE_CPU;GGML_USE_CUDA;GGML_SHARED;GGML_BACKEND_SHARED;CMAKE_INTDIR="Release";_CRT_SECURE_NO_WARNINGS</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <AdditionalIncludeDirectories>C:\CPPLibraries\whisper.cpp\examples;C:\CPPLibraries\whisper.cpp\src\.;C:\CPPLibraries\whisper.cpp\src\..\include;C:\CPPLibraries\whisper.cpp\ggml\src\..\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <Optimization>MaxSpeed</Optimization>
       <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>..\Release\common.lib;..\..\src\Release\whisper.lib;..\..\ggml\src\Release\ggml.lib;..\..\ggml\src\Release\ggml-cpu.lib;..\..\ggml\src\ggml-cuda\Release\ggml-cuda.lib;..\..\ggml\src\Release\ggml-base.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <AdditionalLibraryDirectories>C:\CPPLibraries\whisper.cpp\build\ggml\src\ggml-cuda\Release;C:\CPPLibraries\whisper.cpp\build\src\Release;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>common.lib;whisper.lib;ggml.lib;ggml-cpu.lib;ggml-cuda.lib;ggml-base.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>C:\CPPLibraries\whisper.cpp\build\ggml\src\ggml-cuda\Release;C:\CPPLibraries\whisper.cpp\build\src\Release;C:\CPPLibraries\whisper.cpp\build\examples\Release;C:\CPPLibraries\whisper.cpp\build\ggml\src\Release;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -150,6 +152,7 @@
     <ClCompile Include="functions.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="AudioParser.cpp" />
+    <ClCompile Include="TTS.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="detectWakeWord.h" />
@@ -160,6 +163,7 @@
     <ClInclude Include="minimp3_ex.h" />
     <ClInclude Include="AudioParser.h" />
     <ClInclude Include="AudioRecorder.h" />
+    <ClInclude Include="TTS.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
