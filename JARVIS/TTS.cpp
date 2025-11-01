@@ -32,7 +32,7 @@ void TTS::textToSpeech(std::string text) {
 	playAudioFile(path);
 }
 
-void data_callback(ma_device* pDevice, void* pOutput, const void* pInput, ma_uint32 frameCount)
+void TTS::data_callback(ma_device* pDevice, void* pOutput, const void* pInput, ma_uint32 frameCount)
 {
     ma_decoder* pDecoder = (ma_decoder*)pDevice->pUserData;
     if (pDecoder == NULL) {
@@ -43,6 +43,11 @@ void data_callback(ma_device* pDevice, void* pOutput, const void* pInput, ma_uin
 
     ma_uint64 framesRead;
     ma_decoder_read_pcm_frames(pDecoder, pOutput, frameCount, &framesRead);
+
+    //std::cout << "framesRead: " << framesRead << ", frameCount: " << frameCount << "\n";
+    if (framesRead < frameCount) {
+        finishedPlayingTTS = true;
+    }
 
     // Apply volume scaling (assuming float32 output)
     ma_uint32 totalSamples = framesRead * pDecoder->outputChannels;
@@ -55,6 +60,8 @@ void data_callback(ma_device* pDevice, void* pOutput, const void* pInput, ma_uin
 }
 
 void TTS::playAudioFile(std::string path) {
+    finishedPlayingTTS = false;
+
     ma_result result;
     ma_decoder decoder;
     ma_device_config deviceConfig;
@@ -73,7 +80,6 @@ void TTS::playAudioFile(std::string path) {
     deviceConfig.dataCallback = data_callback;
     deviceConfig.pUserData = &decoder;
 
-
     if (ma_device_init(NULL, &deviceConfig, &device) != MA_SUCCESS) {
         printf("Failed to open playback device.\n");
         ma_decoder_uninit(&decoder);
@@ -87,12 +93,12 @@ void TTS::playAudioFile(std::string path) {
         return;
     }
 
-    printf("Press Enter to quit...");
-    getchar();
+    // wait until audio finishes
+    while (!finishedPlayingTTS) {
+        std::this_thread::sleep_for(std::chrono::milliseconds(100));
+    }
 
     ma_device_uninit(&device);
     ma_decoder_uninit(&decoder);
-
-    return;
 }
 
