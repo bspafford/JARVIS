@@ -17,9 +17,11 @@ private:
 	static void clearCache();
 	// create a string for the system prompt for generateCommand
 	// example: get_weather, get_time, play_music, stop_music, tell_joke, get_news
-	static void makeFunctionString();
+	static void makeFunctionStrings();
 
+	static inline std::string functionList;
 	static inline std::string functionString;
+	static inline std::string exampleString;
 
 	static inline int32_t n_tokens = 1024;
 	static inline int32_t embd = 32;

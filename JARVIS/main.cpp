@@ -24,15 +24,10 @@ void Main::submitCommand(std::string parsedAudio) {
 
 	std::string output = "";
 
-	// now i need to parse the function
-	// returns something like:
-	//			  location,	   time
-	// "get_time("\current\", \"now\")
-
 	std::string unparsedFunction = LLM::generateCommand(command);
 	ParsedCommand cmd = FunctionParser::parse(unparsedFunction);
 	if (functions::registry.count(cmd.functionName))
-		output = functions::registry[cmd.functionName](cmd);
+		output = functions::registry[cmd.functionName].function(cmd);
 	else {
 		output = "I am unable to do that yet sir";
 	}
@@ -46,11 +41,4 @@ Main::Main() {
 	LLM::init();
 
 	Stream::streamAudio();
-	
-	//std::vector<float> audioData = AudioRecorder::start();
-
-	//std::string parsedAudio = AudioParser::parseAudio("C:/CPPLibraries/whisper.cpp/samples/untitled.wav");
-	//std::string parsedAudio = AudioParser::parseAudio(audioData);
-
-	//std::cout << "You: " << parsedAudio << "\n";
 }

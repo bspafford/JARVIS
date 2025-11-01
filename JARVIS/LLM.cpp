@@ -34,7 +34,7 @@ void LLM::init() {
 	llama_sampler_chain_add(smpl, llama_sampler_init_top_p(0.9f, 1));
 	llama_sampler_chain_add(smpl, llama_sampler_init_greedy());
 
-	makeFunctionString();
+	makeFunctionStrings();
 }
 
 // generate command response
@@ -46,38 +46,7 @@ std::string LLM::generateCommand(std::string prompt) {
 
 	clearCache();
 
-	//std::string systemPrompt = "You are a helpful assistant that maps user questions to functions."
-	//	"\nYou can only respond with one function name from this list:"
-	//	"\n" + functionString +
-	//	//"\nget_weather, get_time, play_music, stop_music, tell_joke, get_news"
-	//	/*"\nExamples:"
-	//	"\nUser: what's the weather today?"
-	//	"\nFunction: get_weather"
-	//	"\nUser: can you tell me the time?"
-	//	"\nFunction: get_time"
-	//	"\nUser: I want to hear a joke"
-	//	"\nFunction: tell_joke"
-	//	"\nUser: play something upbeat"
-	//	"\nFunction: play_music"*/
-	//	"\nNow respond with only the function name.No extra words."
-	//	"\nUser: " + prompt + " Function: ";
-
-	/*std::string systemPrompt = "You are a helpful assistant that maps user questions to functions.\n"
-		"You can only respond with one function from this list, optionally including parameters in JSON-like syntax:\n"
-		"get_weather(location, time), get_time(location, time), play_music(song), stop_music(), tell_joke(), get_news(topic)\n\n"
-		"Examples:\n"
-		"User: what's the weather?\n"
-		"Function: get_weather(location: \"current\", time: \"now\")\n"
-		"User: what time is it?\n"
-		"Function: get_time(location: \"current\", time: \"now\")\n"
-		"User: play my favorite song\n"
-		"Function: play_music(song: \"my favorite song\")\n"
-		"User: tell me a joke\n"
-		"Function: tell_joke()\n\n"
-		"Now respond with only the function call. No extra words.\n"
-		"User: " + prompt + "\nFunction:";*/
-
-	std::string systemPrompt = "You are a helpful assistant that converts user questions into function calls.\n"
+	/*std::string systemPrompt = "You are a helpful assistant that converts user questions into function calls.\n"
 		"You must always respond with exactly ONE function call from this list:\n"
 		"get_weather(location, time), get_time(location, time), play_music(song), stop_music(), tell_joke(), get_news(topic)\n\n"
 		"Rules:\n"
@@ -103,10 +72,23 @@ std::string LLM::generateCommand(std::string prompt) {
 		"User: tell me a joke\n"
 		"Function: tell_joke()\n\n"
 		"Now respond with only the function call. No extra words.\n"
+		"User: " + prompt + "\nFunction:";*/
+
+	std::string systemPrompt = "You are a helpful assistant that converts user questions into function calls.\n"
+		"You must always respond with exactly ONE function call from this list:\n" + functionString + "\n\n"
+		"Rules:\n"
+		"- 'location' refers to a physical place like 'New York', 'London', or 'current'.\n"
+		"- 'time' refers to when something happens, like 'now', 'today', 'tomorrow', or 'next Tuesday'.\n"
+		"- If the user does not specify one of the parameters, fill it with a sensible default such as 'current' or 'now'.\n"
+		"- Do NOT swap parameters or guess meanings beyond these definitions.\n"
+		"- Respond ONLY with the function call, no extra text.\n"
+		"- Or if none of the functions match, answer with 'question' with the user question as the parameter\n\n"
+		"Examples:\n" + exampleString + "\n"
+		"Now respond with only the function call. No extra words.\n"
 		"User: " + prompt + "\nFunction:";
 
 	std::string command = generate(systemPrompt);
-	std::cout << "Command: " << command << "\n";
+	std::cout << "\nCommand: " << command << "\n";
 	return command;
 }
 
@@ -119,7 +101,7 @@ std::string LLM::generateResponse(std::string functionName, std::string data) {
 	clearCache();
 
 	std::string systemPrompt =
-		"You are a friendly voice assistant. Respond naturally to user commands. "
+		"You are a very professial voice assistant, that is assigned with doing tasks. When referring to me use \"sir\" at the end of your sentences. Respond naturally to user commands. "
 		"Use the live data provided below.\n";
 
 	std::string prompt = systemPrompt +
@@ -154,7 +136,7 @@ std::string LLM::generate(std::string prompt) {
 	std::vector<llama_token> output;
 	for (int i = 0; i < 50; ++i) { // generate 50 tokens
 		llama_token new_tok = llama_sampler_sample(smpl, ctx, -1);
-		if (llama_vocab_is_eog(vocab, new_tok) || new_tok == 13) // if eng of generation or token is '\n'
+		if (llama_vocab_is_eog(vocab, new_tok)) // if eng of generation or token is '\n'
 			break;
 		output.push_back(new_tok);
 
@@ -170,6 +152,13 @@ std::string LLM::generate(std::string prompt) {
 		return "";
 	}
 
+	for (int i = 0; i < written; i++) {
+		if (buffer[i] == '\n') {
+			written = i;
+			break;
+		}
+	}
+
 	return std::string(buffer, written);
 }
 
@@ -178,11 +167,20 @@ void LLM::clearCache() {
 	llama_memory_seq_rm(memory, 0, -1, -1);
 }
 
-void LLM::makeFunctionString() {
+void LLM::makeFunctionStrings() {
 	functionString = "";
-	// get_weather, get_time, play_music, stop_music, tell_joke, get_news
-	for (const auto& functionName : functions::registry) {
-		functionString += functionName.first + ", ";
+	exampleString = "";
+
+	// functionString:
+	// get_weather(location, time), get_time(location, time), play_music(song), stop_music(), tell_joke(joke), question(question)
+
+	// exampleString:
+	// User: how tall is the average person
+	// Function: question(question: "how tall is the average person")
+	for (const auto& data : functions::registry) {
+		functionString += data.first + "(" + data.second.params + "), ";
+
+		exampleString += "User: " + data.second.input + "\nFunction: " + data.second.output + "\n";
 	}
 	functionString.erase(functionString.length() - 2); // removes ", "
 }
