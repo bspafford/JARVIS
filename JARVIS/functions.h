@@ -23,6 +23,7 @@ class functions {
 public:
 	functions();
 	static std::string getTime(ParsedCommand& parameters);
+	static std::string getDate(ParsedCommand& cmd);
 	static std::string getWeather(ParsedCommand& parameters);
 	static std::string question(ParsedCommand& parameters);
 	static std::string playMusic(ParsedCommand& parameters);

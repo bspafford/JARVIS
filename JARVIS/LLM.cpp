@@ -101,7 +101,7 @@ std::string LLM::generateResponse(std::string functionName, std::string data) {
 	clearCache();
 
 	std::string systemPrompt =
-		"You are a very professial voice assistant, that is assigned with doing tasks. When referring to me use \"sir\" at the end of your sentences. Respond naturally to user commands. "
+		"You are a very professial voice assistant, that is assigned with doing tasks. Respond naturally to user commands. "
 		"Use the live data provided below.\n";
 
 	std::string prompt = systemPrompt +
