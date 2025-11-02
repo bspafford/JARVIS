@@ -61,8 +61,7 @@ std::string detectWakeWordCommand(const std::string& input) {
     while (iss >> word)
         words.push_back(word);
 
-    // Try matching 1–3 word windows
-    for (size_t i = 0; i < std::min<size_t>(3, words.size()); ++i) {
+    for (size_t i = 0; i < words.size(); ++i) {
         for (size_t len = 1; len <= 2 && i + len <= words.size(); ++len) {
             std::string phrase;
             for (size_t j = i; j < i + len; ++j) {

@@ -6,7 +6,8 @@
 
 // load the model
 void LLM::init() {
-	const char* modelPath = "C:/Users/bspaf/Downloads/huggingface/Mistral-7B-v0.1-GGUF/mistral-7b-v0.1.Q4_K_M.gguf";
+	const char* modelPath = "C:/CPPLibraries/Mistral-7B-v0.1-GGUF/mistral-7b-v0.1.Q6_K.gguf";
+	//const char* modelPath = "C:/CPPLibraries/Mistral-7B-v0.1-GGUF/mistral-7b-v0.1.Q8_0.gguf"; // slightly too big
 
 	llama_model_params params = llama_model_default_params();
 	params.main_gpu = 0;
@@ -45,34 +46,6 @@ std::string LLM::generateCommand(std::string prompt) {
 	}
 
 	clearCache();
-
-	/*std::string systemPrompt = "You are a helpful assistant that converts user questions into function calls.\n"
-		"You must always respond with exactly ONE function call from this list:\n"
-		"get_weather(location, time), get_time(location, time), play_music(song), stop_music(), tell_joke(), get_news(topic)\n\n"
-		"Rules:\n"
-		"- 'location' refers to a physical place like 'New York', 'London', or 'current'.\n"
-		"- 'time' refers to when something happens, like 'now', 'today', 'tomorrow', or 'next Tuesday'.\n"
-		"- If the user does not specify one of the parameters, fill it with a sensible default such as 'current' or 'now'.\n"
-		"- Do NOT swap parameters or guess meanings beyond these definitions.\n"
-		"- Respond ONLY with the function call, no extra text.\n"
-		"- Or if none of the functions match, answer with 'question' with the user question as the parameter\n\n"
-		"Examples:\n"
-		"User: how tall is the average human\n"
-		"Function: question(question: \"how tall is the average human\")\n"
-		"User: what's the weather?\n"
-		"Function: get_weather(location: \"current\", time: \"now\")\n"
-		"User: what's the weather in Paris tomorrow?\n"
-		"Function: get_weather(location: \"Paris\", time: \"tomorrow\")\n"
-		"User: what time is it in Japan?\n"
-		"Function: get_time(location: \"Japan\", time: \"now\")\n"
-		"User: play some jazz music\n"
-		"Function: play_music(song: \"jazz\")\n"
-		"User: stop the music\n"
-		"Function: stop_music()\n"
-		"User: tell me a joke\n"
-		"Function: tell_joke()\n\n"
-		"Now respond with only the function call. No extra words.\n"
-		"User: " + prompt + "\nFunction:";*/
 
 	std::string systemPrompt = "You are a helpful assistant that converts user questions into function calls.\n"
 		"You must always respond with exactly ONE function call from this list:\n" + functionString + "\n\n"

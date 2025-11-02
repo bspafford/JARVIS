@@ -158,6 +158,7 @@
     <ClCompile Include="TTS.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="data.h" />
     <ClInclude Include="detectWakeWord.h" />
     <ClInclude Include="dr_wav.h" />
     <ClInclude Include="functionParser.h" />

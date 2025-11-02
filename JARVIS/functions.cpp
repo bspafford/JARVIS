@@ -2,6 +2,8 @@
 #include "LLM.h"
 
 #include <chrono>
+#include <windows.h>
+#include "data.h"
 
 
 functions::functions() {
@@ -13,7 +15,8 @@ functions::functions() {
 		{"question", registryData(question,		"question",			"how tall is the average human",	"question(question: \"how tall is the average human\")")},
 		{"play_music", registryData(playMusic,	"song",				"play some music",					"play_music(song: \"music\")")},
 		{"stop_music", registryData(stopMusic,	"",					"stop the music",					"stop_music()")},
-		{"tell_joke", registryData(tellJoke,	"joke",				"tell me a joke",					"tell_joke(joke: \"random\")") }
+		{"tell_joke", registryData(tellJoke,	"joke",				"tell me a joke",					"tell_joke(joke: \"random\")") },
+		{"open_app", registryData(openApp,		"app",					"open fortnite",					"open_app(app: \"fortnite\")") }
 	};
 }
 
@@ -111,4 +114,22 @@ std::string functions::tellJoke(ParsedCommand& cmd) {
 	// problem with joks is that it generates joke with multiple lines, and I stop after reaching \n token cause otherwise i just get nonsense
 	return "Sorry sir, but I dont currently have any jokes for you yet";
 	//return LLM::generateResponse(cmd.functionName, cmd.parameters["joke"]);
+}
+
+std::string getAppDirectory(std::string app) {
+	// lowercase string
+	for (char& c : app)
+		c = std::tolower(static_cast<unsigned char>(c));
+	return appDirectories[app];
+}
+
+std::string functions::openApp(ParsedCommand& cmd) {
+	std::string app = cmd.parameters["app"];
+	std::string dir = getAppDirectory(app);
+	if (dir.empty())
+		return LLM::generateResponse(cmd.functionName, app + " was not in your file system");
+
+	ShellExecuteA(NULL, "open", getAppDirectory(app).c_str(), NULL, NULL, SW_SHOWNORMAL);
+
+	return LLM::generateResponse(cmd.functionName, "Opening " + app + " sir");
 }

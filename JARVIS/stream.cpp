@@ -298,6 +298,7 @@ int Stream::streamAudio() {
                 if (silentMs > 1500 && isTalking) { // 1.5s of silence = stopped talking
                     isTalking = false;
                     // commands should be called here
+                    std::cout << "\n\nSubmitting Command\n\n";
                     Main::submitCommand(talkingLog);
                     talkingLog = "";
                 }

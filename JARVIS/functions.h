@@ -29,6 +29,7 @@ public:
 	static std::string playMusic(ParsedCommand& parameters);
 	static std::string stopMusic(ParsedCommand& parameters);
 	static std::string tellJoke(ParsedCommand& parameters);
+	static std::string openApp(ParsedCommand& parameters);
 
 	static inline std::unordered_map<std::string, registryData> registry;
 };
