@@ -10,7 +10,7 @@ public:
 	// used to generate a command like get_weather, get_time, play_music, etc
 	static std::string generateCommand(std::string prompt);
 	// used to generate a prompt like "The current time is 7:00 a.m."
-	static std::string generateResponse(std::string functionName, std::string data);
+	static std::string generateResponse(std::string functionName, std::string data, bool useSearch = false);
 
 private:
 	static std::string generate(std::string prompt);
@@ -23,7 +23,7 @@ private:
 	static inline std::string functionString;
 	static inline std::string exampleString;
 
-	static inline int32_t n_tokens = 1024;
+	static inline int32_t n_tokens = 2056;
 	static inline int32_t embd = 32;
 	static inline int32_t n_seq_max = 10;
 

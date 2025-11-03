@@ -99,7 +99,7 @@ std::string functions::getWeather(ParsedCommand& cmd) {
 }
 
 std::string functions::question(ParsedCommand& cmd) {
-	return LLM::generateResponse(cmd.functionName, cmd.parameters["question"]);
+	return LLM::generateResponse(cmd.functionName, cmd.parameters["question"], true);
 }
 
 std::string functions::playMusic(ParsedCommand& cmd) {

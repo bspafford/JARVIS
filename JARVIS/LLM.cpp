@@ -1,5 +1,6 @@
 #include "LLM.h"
 #include "functions.h"
+#include "search.h"
 
 #include <iostream>
 #include <vector>
@@ -65,7 +66,7 @@ std::string LLM::generateCommand(std::string prompt) {
 	return command;
 }
 
-std::string LLM::generateResponse(std::string functionName, std::string data) {
+std::string LLM::generateResponse(std::string functionName, std::string data, bool useSearch) {
 	if (!ctx) {
 		std::cout << "LLM was not initialized\n";
 		return "";
@@ -78,9 +79,15 @@ std::string LLM::generateResponse(std::string functionName, std::string data) {
 		"Use the live data provided below.\n";
 
 	std::string prompt = systemPrompt +
-		"function name: " + functionName + "\n" +
-		"Live Data: " + data + "\n" +
-		"Assistant:";
+		"Function Name: " + functionName + "\n" +
+		"Live Data: " + data + "\n";
+
+	if (useSearch)
+		prompt += "Search result summary: " + Search::searchQuery(data) + "\n";
+
+	prompt += "Assistant:";
+
+	std::cout << "prompt: " << prompt << "\n";
 
 	std::string response = generate(prompt);
 	std::cout << "Jarvis response: " << response << "\n";
@@ -88,6 +95,7 @@ std::string LLM::generateResponse(std::string functionName, std::string data) {
 }
 
 std::string LLM::generate(std::string prompt) {
+	std::cout << "prompt size: " << prompt.size() << "\n";
 	tokenNum = llama_tokenize(vocab, prompt.c_str(), prompt.size(), tokens, n_tokens, false, false);
 	batch = llama_batch_init(tokenNum, 0, 1);
 	for (int i = 0; i < tokenNum; ++i) {
@@ -100,7 +108,7 @@ std::string LLM::generate(std::string prompt) {
 	}
 	batch.n_tokens = tokenNum;
 
-	if (int32_t error = llama_decode(ctx, batch) != 0) {
+	if (int32_t error = llama_decode(ctx, batch); error != 0) {
 		std::cout << (error < 0 ? "Error" : "Warning") << " decoding: " << error << "\n";
 		if (error < 0)
 			return "";
