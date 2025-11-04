@@ -165,6 +165,7 @@
     <ClInclude Include="dr_wav.h" />
     <ClInclude Include="functionParser.h" />
     <ClInclude Include="functions.h" />
+    <ClInclude Include="icoSphere.h" />
     <ClInclude Include="LLM.h" />
     <ClInclude Include="loadAudioFiles.h" />
     <ClInclude Include="main.h" />
@@ -178,6 +179,9 @@
     <ClInclude Include="TTS.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="icoSphere.cpp">
+      <FileType>Document</FileType>
+    </ClCompile>
     <None Include="shader.frag" />
     <None Include="shader.vert" />
   </ItemGroup>

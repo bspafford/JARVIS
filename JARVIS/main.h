@@ -6,6 +6,7 @@
 
 class Shader;
 class GLFWwindow;
+class IcoSphere;
 
 class Main {
 public:
@@ -17,7 +18,6 @@ private:
 	static inline Shader* shader;
 	static inline int width, height;
 	static inline GLFWwindow* window;
-	static inline unsigned int VAO, VBO, EBO;
 	static inline float time = 0;
 	static inline float angle = 0;
 	static inline float deltaTime = 0;
@@ -25,4 +25,7 @@ private:
 	static inline const int numBins = 256;
 	static inline std::vector<float> fft = std::vector<float>(numBins);
 	static inline std::vector<float> updatedSphereList;
+
+	static inline IcoSphere* sphere1;
+	static inline IcoSphere* sphere2;
 };

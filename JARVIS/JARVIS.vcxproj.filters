@@ -48,6 +48,7 @@
     <ClCompile Include="glad.c">
       <Filter>Resource Files</Filter>
     </ClCompile>
+    <ClCompile Include="icoSphere.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="minimp3.h">
@@ -96,6 +97,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Shader.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="icoSphere.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
